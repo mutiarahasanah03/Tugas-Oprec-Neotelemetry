@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile</title>
+
+  <style>
+
+    body {
+      font-family: Arial;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      transition: 0.3s;
+    }
+
+    .card {
+      background-color: #ffe4ec;
+      width: 350px;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    p {
+      color: #555;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff7aa2;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    input {
+      margin-top: 15px;
+      padding: 8px;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    ul {
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    li {
+      margin-top: 5px;
+      color: #333;
+    }
+
+    #bio {
+      margin-top: 15px;
+      color: #333;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>Hello!</h1>
+
+    <!-- FITUR 1 -->
+    <button onclick="tampilBio()">Tampilkan Biodata</button>
+
+    <div id="bio"></div>
+
+    <br>
+
+    <!-- FITUR 2 -->
+    <button onclick="gantiWarna()">Ganti Warna</button>
+
+    <br>
+
+    <!-- FITUR 3 -->
+    <input type="text" id="inputHobi" placeholder="Masukkan hobi">
+
+    <button onclick="tambahHobi()">Tambah</button>
+
+    <ul id="daftar"></ul>
+
+  </div>
+
+  <script>
+
+    // FITUR 1 : Biodata
+    function tampilBio() {
+
+      document.getElementById("bio").innerHTML = `
+        <b>Nama:</b> Mutiara Hasanah <br>
+        <b>NIM:</b> 2410431023 <br>
+        <b>Jurusan:</b> Matematika
+      `;
+
+    }
+
+    // FITUR 2 : Ganti warna background
+
+    const warna = [
+      "#f2f2f2",
+      "#ffd6e7",
+      "#d9f7ff",
+      "#e2ffd9",
+      "#f3e5ff"
+    ];
+
+    let indexWarna = 0;
+
+    function gantiWarna() {
+
+      indexWarna++;
+
+      if (indexWarna >= warna.length) {
+        indexWarna = 0;
+      }
+
+      document.body.style.backgroundColor = warna[indexWarna];
+
+    }
+
+    // FITUR 3 : Tambah hobi
+
+    function tambahHobi() {
+
+      const input = document.getElementById("inputHobi");
+
+      if (input.value !== "") {
+
+        const li = document.createElement("li");
+
+        li.innerHTML = input.value;
+
+        document.getElementById("daftar").appendChild(li);
+
+        input.value = "";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
